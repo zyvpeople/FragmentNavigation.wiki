@@ -8,22 +8,22 @@ FragmentNavigation library will help you to organize navigation logic in you app
 
 Create all fragments what you need
 
-`
+```
 class TextFragment : Fragment() {
 }
-`
+```
 
 Create factories for these fragments that implement FragmentFactory interface
 
-`
+```
 class TextFragmentFactory(private val text: String) : FragmentFactory {
      override fun create(path: List<String>) = TextFragment.create(text)
 }
-`
+```
 
 Create Schema object by using DSL. In this example I create and save it in Application class
 
-`
+```
 class App : Application() {
 
     lateinit var scheme: Scheme<FragmentFactory>
@@ -48,11 +48,11 @@ class App : Application() {
                 }
     }
 }
-`
+```
 
 Implement NavigationFragmentContainer interface in your activity and display schema by using FragmentSchemePlaceholder class.
 
-`
+```
 class MainActivity : AppCompatActivity(), NavigationFragmentContainer {
     override val scheme: Scheme<FragmentFactory>
         get() = app.scheme
@@ -63,6 +63,6 @@ class MainActivity : AppCompatActivity(), NavigationFragmentContainer {
         FragmentSchemePlaceholder(scheme, supportFragmentManager, R.id.placeholder).show()
     }
 }
-`
+```
 
 To navigate in schema, add or remove elements you should you saved schema object.
